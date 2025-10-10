@@ -1,0 +1,14 @@
+beautifulsoup4
+requests
+scrapy
+feedparser
+pandas
+numpy
+nltk
+spacy
+transformers
+torch
+Flask
+gunicorn
+SQLAlchemy
+APScheduler
