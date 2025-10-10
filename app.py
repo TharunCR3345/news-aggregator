@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 import math
 import threading
 import atexit
+import os
 
 def get_pages_list(page, total_pages, max_display=7):
     if total_pages <= max_display:
@@ -181,4 +182,4 @@ def chat():
     return jsonify({'response': response})
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
