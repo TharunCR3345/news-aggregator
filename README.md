@@ -54,4 +54,4 @@ Feel free to submit issues or pull requests.
 
 ## License
 
-This project is open-source. See LICENSE for details.
+This project is licensed under the MIT License. See LICENSE for details.
