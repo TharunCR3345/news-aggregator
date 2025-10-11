@@ -1,8 +1,8 @@
 from flask import Flask, render_template, request, jsonify, redirect
-from core.models import Session, Article, init_db
-from core.logger import logger
-from core.scheduler import start_scheduler
-from core.pipeline import run_pipeline
+from models import Session, Article, init_db
+from logger import logger
+from scheduler import start_scheduler
+from pipeline import run_pipeline
 # Status functions removed as status.py was deleted
 from datetime import datetime, timedelta
 import math

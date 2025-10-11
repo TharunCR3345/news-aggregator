@@ -1,7 +1,7 @@
 import os
 
 # Database
-DATABASE_URL = os.getenv('DATABASE_URL', 'sqlite:///news_aggregator.db')
+DATABASE_URL = os.getenv('DATABASE_URL', 'sqlite:///news.db')
 
 # RSS Feeds
 RSS_FEEDS = {

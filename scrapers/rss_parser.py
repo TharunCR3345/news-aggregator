@@ -2,7 +2,7 @@ import feedparser
 import requests
 import time
 from datetime import datetime, timedelta
-from core.logger import logger
+from logger import logger
 from config import RSS_FEEDS, DISABLED_FEEDS
 
 def fetch_rss_feed(feed_url):
@@ -84,6 +84,9 @@ def parse_entry(entry, source):
 def get_all_articles():
     articles = []
     for source, url in RSS_FEEDS.items():
+        if source in DISABLED_FEEDS:
+            logger.info(f"Skipping disabled feed: {source}")
+            continue
         logger.info(f"Fetching RSS feed for {source}")
         entries = fetch_rss_feed(url)
         logger.info(f"Skipping first 2 featured articles from {source}")

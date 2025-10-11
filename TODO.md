@@ -1,12 +1,6 @@
-# TODO: Upload Project to GitHub
+# TODO: Make Project Work Properly - Real-time Data Fetching
 
-- [ ] Check if Git is initialized in the project directory
-- [ ] Initialize Git repository if not already done
-- [ ] Create .gitignore file to exclude unnecessary files (e.g., .db files, __pycache__)
-- [ ] Add all project files to Git
-- [ ] Commit the changes with an initial commit message
-- [ ] Check if GitHub CLI (gh) is installed
-- [ ] Install GitHub CLI if not present
-- [ ] Create the GitHub repository named 'Web_Analytics' as public
-- [ ] Add the GitHub repository as remote origin
-- [ ] Push the code to the GitHub repository
+- [x] Fix imports in scrapers/rss_parser.py, ai/summarizer.py, ai/categorizer.py (change 'core.logger' to 'logger')
+- [x] Implement run_pipeline() in pipeline.py to fetch, summarize, categorize, and store articles
+- [x] Add scheduled job in scheduler.py to run pipeline every 30 seconds
+- [x] Test by running app.py and checking for new articles in web interface

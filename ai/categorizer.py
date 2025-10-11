@@ -1,5 +1,5 @@
 from transformers import pipeline
-from core.logger import logger
+from logger import logger
 from config import CATEGORIZATION_MODEL, CATEGORIES
 
 class Categorizer:
