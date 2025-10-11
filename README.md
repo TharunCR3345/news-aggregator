@@ -1,4 +1,4 @@
-# Web Mini Project: News Aggregator
+de# Web Mini Project: News Aggregator
 
 A Flask-based web application for aggregating, summarizing, and categorizing news articles from various sources using AI-powered tools.
 
@@ -93,3 +93,6 @@ Feel free to submit issues or pull requests.
 ## License
 
 This project is licensed under the MIT License. See LICENSE for details.
+
+## Author
+
