@@ -1,6 +1,16 @@
-# TODO: Make Project Work Properly - Real-time Data Fetching
+# TODO: Implement WebSocket Real-Time Updates
 
-- [x] Fix imports in scrapers/rss_parser.py, ai/summarizer.py, ai/categorizer.py (change 'core.logger' to 'logger')
-- [x] Implement run_pipeline() in pipeline.py to fetch, summarize, categorize, and store articles
-- [x] Add scheduled job in scheduler.py to run pipeline every 30 seconds
-- [x] Test by running app.py and checking for new articles in web interface
+## Steps to Complete
+
+- [x] Update requirements.txt to include Flask-SocketIO and python-socketio
+- [x] Modify app.py to integrate SocketIO for WebSocket support
+- [x] Update pipeline.py to emit new article events via SocketIO after adding articles
+- [x] Change scheduler.py to run pipeline every 1 second instead of 30 seconds
+- [x] Update templates/index.html to use SocketIO client for real-time updates instead of polling
+- [x] Test the WebSocket implementation locally
+- [ ] Verify deployment compatibility (ensure Heroku or target platform supports WebSockets)
+
+## Notes
+- WebSockets provide true real-time updates without constant polling
+- Reduces server load and provides instant updates to clients
+- Ensure all dependencies are installed before testing

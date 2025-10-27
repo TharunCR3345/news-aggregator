@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, jsonify, redirect
+from flask_socketio import SocketIO, emit
 from models import Session, Article, init_db
 from logger import logger
 from scheduler import start_scheduler
@@ -35,6 +36,7 @@ def get_pages_list(page, total_pages, max_display=7):
     return pages
 
 app = Flask(__name__)
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode='threading')
 init_db()
 scheduler = start_scheduler()
 atexit.register(lambda: scheduler.shutdown())
@@ -182,4 +184,4 @@ def chat():
     return jsonify({'response': response})
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
+    socketio.run(app, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))

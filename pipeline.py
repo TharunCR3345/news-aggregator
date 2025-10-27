@@ -3,6 +3,7 @@ from ai.summarizer import Summarizer
 from ai.categorizer import Categorizer
 from models import Session, Article
 from logger import logger
+from flask_socketio import emit
 
 def run_pipeline():
     logger.info("Starting pipeline run")
@@ -44,3 +45,7 @@ def run_pipeline():
     session.commit()
     session.close()
     logger.info(f"Pipeline run complete. Added {new_articles_count} new articles")
+
+    # Emit new articles event via WebSocket if there are new articles
+    if new_articles_count > 0:
+        emit('new_articles', {'count': new_articles_count}, broadcast=True, namespace='/')

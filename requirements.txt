@@ -9,6 +9,8 @@ spacy
 transformers
 torch
 Flask
+Flask-SocketIO
+python-socketio
 gunicorn
 SQLAlchemy
 APScheduler

@@ -145,7 +145,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="main.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script>
         document.getElementById('filter-btn').addEventListener('click', function() {
             const search = document.getElementById('search').value;
@@ -196,8 +197,14 @@
             }
         });
 
-        // Auto-update news
-        let latestDate = '{{ latest_date }}';
+        // WebSocket for real-time updates
+        const socket = io();
+
+        socket.on('new_articles', function(data) {
+            console.log('New articles available:', data.count);
+            // Refresh the page to show new articles
+            location.reload();
+        });
 
         function createArticleCard(article) {
             const imageHtml = article.image_url ? `<img src="${article.image_url}" class="card-img-top" alt="${article.title}" style="height: 200px; object-fit: cover;">` : '';
@@ -217,23 +224,6 @@
                 </div>
             `;
         }
-
-        setInterval(() => {
-            const params = new URLSearchParams(window.location.search);
-            params.set('since', latestDate);
-            fetch(`/api/articles?${params.toString()}`)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.length > 0) {
-                        const articlesDiv = document.getElementById('articles');
-                        data.forEach(article => {
-                            articlesDiv.insertAdjacentHTML('afterbegin', createArticleCard(article));
-                        });
-                        latestDate = data[0].date;
-                    }
-                })
-                .catch(error => console.error('Error fetching new articles:', error));
-        }, 30000); // Poll every 30 seconds
 
         // Chatbot functionality
         const chatbotToggle = document.getElementById('chatbot-toggle');
