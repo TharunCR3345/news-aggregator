@@ -202,9 +202,75 @@
 
         socket.on('new_articles', function(data) {
             console.log('New articles available:', data.count);
-            // Refresh the page to show new articles
-            location.reload();
+            // Instead of full page reload, fetch and prepend new articles
+            fetchNewArticles();
         });
+
+        async function fetchNewArticles() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const latestDate = urlParams.get('latest_date') || new Date().toISOString().split('T')[0];
+                const response = await fetch(`/api/articles?since=${latestDate}`);
+                const newArticles = await response.json();
+
+                if (newArticles.length > 0) {
+                    const articlesContainer = document.getElementById('articles');
+                    let newArticlesHtml = '';
+
+                    newArticles.forEach(article => {
+                        const imageHtml = article.image_url ? `<img src="${article.image_url}" class="card-img-top" alt="${article.title}" style="height: 200px; object-fit: cover;">` : '';
+                        const dateStr = article.date ? new Date(article.date).toISOString().split('T')[0] : 'N/A';
+                        newArticlesHtml += `
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="card h-100">
+                                    ${imageHtml}
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title"><a href="/article/${article.id}" class="text-decoration-none">${article.title.substring(0,60)}${article.title.length > 60 ? '...' : ''}</a></h5>
+                                        <p class="card-text flex-grow-1">${article.summary.substring(0,100)}${article.summary.length > 100 ? '...' : ''}</p>
+                                        <div class="mt-auto">
+                                            <small class="text-muted">${article.source} - ${article.category} - ${dateStr}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    // Prepend new articles to the existing list
+                    articlesContainer.insertAdjacentHTML('afterbegin', newArticlesHtml);
+
+                    // Update the latest date in URL
+                    const latestArticleDate = newArticles[0].date;
+                    urlParams.set('latest_date', latestArticleDate);
+                    const newUrl = `${window.location.pathname}?${urlParams.toString()}`;
+                    window.history.replaceState({}, '', newUrl);
+
+                    // Show a notification
+                    showNotification(`Added ${newArticles.length} new article(s)!`);
+                }
+            } catch (error) {
+                console.error('Error fetching new articles:', error);
+            }
+        }
+
+        function showNotification(message) {
+            // Create a simple notification
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-success alert-dismissible fade show position-fixed';
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(notification);
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
 
         function createArticleCard(article) {
             const imageHtml = article.image_url ? `<img src="${article.image_url}" class="card-img-top" alt="${article.title}" style="height: 200px; object-fit: cover;">` : '';

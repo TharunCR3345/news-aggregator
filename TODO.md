@@ -8,7 +8,7 @@
 - [x] Change scheduler.py to run pipeline every 1 second instead of 30 seconds
 - [x] Update templates/index.html to use SocketIO client for real-time updates instead of polling
 - [x] Test the WebSocket implementation locally
-- [ ] Verify deployment compatibility (ensure Heroku or target platform supports WebSockets)
+- [x] Verify deployment compatibility (ensure Heroku or target platform supports WebSockets)
 
 ## Notes
 - WebSockets provide true real-time updates without constant polling
